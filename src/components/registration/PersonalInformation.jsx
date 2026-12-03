@@ -1,0 +1,4 @@
+import Input from '../ui/Input';
+export default function PersonalInformation({ values, update, errors }) {
+  return <div className="form-step"><div className="step-heading"><span>SECTION A</span><h3>Personal Information</h3></div><div className="form-grid"><Input label="Full Name" name="fullName" required value={values.fullName} onChange={(e)=>update('fullName',e.target.value)} error={errors.fullName}/><Input label="Phone Number (WhatsApp)" name="phone" type="tel" required value={values.phone} onChange={(e)=>update('phone',e.target.value)} error={errors.phone}/><Input label="Email Address" name="email" type="email" required value={values.email} onChange={(e)=>update('email',e.target.value)} error={errors.email}/><Input label="Town/City" name="city" required value={values.city} onChange={(e)=>update('city',e.target.value)} error={errors.city}/></div></div>;
+}
