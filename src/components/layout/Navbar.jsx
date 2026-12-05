@@ -15,7 +15,8 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <nav className="container nav-inner" aria-label="Main navigation">
         <a className="brand" href="#home" aria-label="The Visibility Masterclass home">
-          <span className="brand-mark">VM</span><span>THE VISIBILITY<br/><b>MASTERCLASS</b></span>
+          <span>THE VISIBILITY<br/><b>MASTERCLASS</b></span>
+          {/* <span className="brand-mark">VM</span><span>THE VISIBILITY<br/><b>MASTERCLASS</b></span> */}
         </a>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <X /> : <Menu />}

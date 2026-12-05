@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div><p className="footer-brand">THE VISIBILITY MASTERCLASS</p><p className="footer-tagline">{EVENT.tagline}</p></div>
         <div><b>{EVENT.dates}</b><p>{EVENT.time}<br/>Online via Google Meet<br/>Registration: {EVENT.fee}</p></div>
-        <div><b>Organised by</b>{organisers.map((name) => <p key={name}>{name}</p>)}</div>
+        <div><b>Organised by</b>{organisers.map(({ name }) => <p key={name}>{name}</p>)}</div>
       </div>
       <div className="container footer-bottom">
         <span>© 2026 The Visibility Masterclass</span>
