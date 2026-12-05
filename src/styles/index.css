@@ -500,7 +500,9 @@ textarea {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   min-height: 520px;
-  transition: box-shadow 0.25s, transform 0.25s;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
 }
 .speaker-layout:hover {
   transform: translateY(-3px);
@@ -915,7 +917,9 @@ textarea {
   border: 1px solid #e0e5ec;
   background: white;
   overflow: hidden;
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
 }
 .organiser-profile:hover {
   transform: translateY(-4px);
@@ -1031,9 +1035,31 @@ textarea {
   justify-content: space-between;
   font-size: 12px;
 }
-.footer-bottom div {
+.footer-credit {
   display: flex;
-  gap: 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.footer-credit-label {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.footer-credit strong {
+  color: white;
+  font-size: 14px;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.footer-credit-dot {
+  color: var(--yellow);
+}
+.footer-copyright {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
 }
 .footer-bottom a {
   color: white;
@@ -1047,6 +1073,17 @@ textarea {
 }
 .back-top svg {
   width: 16px;
+}
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .footer-bottom {
+    justify-content: flex-start;
+  }
+  .footer-copyright {
+    margin-left: auto;
+  }
+  .footer-bottom .back-top {
+    margin-left: 14px;
+  }
 }
 @media (max-width: 900px) {
   .container {
@@ -1257,11 +1294,23 @@ textarea {
     grid-template-columns: 1fr;
   }
   .footer-bottom {
-    align-items: flex-start;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38px;
+    grid-template-areas:
+      "credit top"
+      "copyright top";
+    align-items: center;
+    gap: 16px;
   }
-  .footer-bottom div {
-    display: none;
+  .footer-credit {
+    grid-area: credit;
+  }
+
+  .footer-copyright {
+    grid-area: copyright;
+  }
+  .footer-bottom .back-top {
+    grid-area: top;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1274,6 +1323,12 @@ textarea {
   .about-card,
   .audience-grid article {
     transition: 0.25s;
+  }
+  .footer-credit strong {
+    transition: transform 0.2s ease;
+  }
+  .footer-credit:hover strong {
+    transform: translateY(-1px);
   }
   @keyframes fadeUp {
     from {
