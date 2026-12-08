@@ -35,7 +35,7 @@ export async function sendParticipantEmail(
          <b>Time:</b> 19:00–20:00 Hours<br>
          <b>Venue:</b> Online via Google Meet<br>
          <b>Fee:</b> Free</p>
-      <p>The Google Meet joining link and relevant joining instructions will be communicated separately.</p>
+      <p>The Google Meet joining link and relevant joining instructions will be communicated.</p>
       <p>Thank you for registering.</p>
     </div>
   </div>`;
