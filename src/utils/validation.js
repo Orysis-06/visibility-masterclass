@@ -2,7 +2,7 @@ export function validateStep(step, values) {
   const errors = {};
   if (step === 0) {
     if (!values.fullName?.trim()) errors.fullName = 'Full name is required.';
-    if (!values.phone?.trim()) errors.phone = 'WhatsApp phone number is required.';
+    if (!values.phone?.trim()) errors.phone = 'Phone number is required.';
     else if (!/^\+?[0-9 ()-]{7,20}$/.test(values.phone.trim())) errors.phone = 'Enter a valid phone number.';
     if (!values.email?.trim()) errors.email = 'Email address is required.';
     else if (!/^\S+@\S+\.\S+$/.test(values.email)) errors.email = 'Enter a valid email address.';

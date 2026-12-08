@@ -1,0 +1,5 @@
+[functions.register-participant]
+verify_jwt = false
+
+[functions.retry-notifications]
+verify_jwt = true

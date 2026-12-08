@@ -14,13 +14,8 @@ import RegistrationSuccess from "./RegistrationSuccess";
 export default function RegistrationForm() {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
-  const [review, setReview] = useState(false);
   const registration = useRegistration();
   const next = async () => {
-    if (review) {
-      await registration.submit(registration.values);
-      return;
-    }
     const found = validateStep(step, registration.values);
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -31,17 +26,17 @@ export default function RegistrationForm() {
         top: document.getElementById("registration")?.offsetTop,
         behavior: "smooth",
       });
-    } else setReview(true);
+    } else {
+      await registration.submit(registration.values);
+    }
   };
   const back = () => {
-    if (review) setReview(false);
-    else setStep(Math.max(0, step - 1));
+    setStep(Math.max(0, step - 1));
     setErrors({});
   };
   const reset = () => {
     registration.reset();
     setStep(0);
-    setReview(false);
     window.location.href = "#home";
   };
   return (
@@ -57,13 +52,7 @@ export default function RegistrationForm() {
             <RegistrationSuccess onReset={reset} />
           ) : (
             <>
-              {/* {!import.meta.env.VITE_REGISTRATION_API_URL && (
-                <div className="demo-notice" role="note">
-                  <b>Preview mode</b> — submission is simulated because no
-                  registration API endpoint is configured.
-                </div>
-              )} */}
-              <FormProgress current={review ? 4 : step} />
+              <FormProgress current={step} />
               {registration.status === "error" && (
                 <div className="submission-error" role="alert">
                   <b>Submission unsuccessful</b>
@@ -99,7 +88,6 @@ export default function RegistrationForm() {
                     values={registration.values}
                     update={registration.update}
                     errors={errors}
-                    review={review}
                   />
                 )}
               </div>
@@ -108,7 +96,6 @@ export default function RegistrationForm() {
                 onBack={back}
                 onNext={next}
                 submitting={registration.status === "submitting"}
-                reviewing={review}
               />
             </>
           )}
