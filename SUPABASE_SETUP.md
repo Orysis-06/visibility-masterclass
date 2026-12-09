@@ -83,24 +83,29 @@ Set server-only secrets with the Supabase CLI:
 
 ```bash
 supabase secrets set \
-  RESEND_API_KEY=YOUR_RESEND_API_KEY \
-  RESEND_FROM_EMAIL=YOUR_VERIFIED_SENDER \
-  ORGANISER_NOTIFICATION_EMAIL=YOUR_ORGANISER_EMAIL
+  GMAIL_SMTP_HOST=smtp.gmail.com \
+  GMAIL_SMTP_PORT=465 \
+  GMAIL_SMTP_USER=your-account@gmail.com \
+  GMAIL_SMTP_APP_PASSWORD=YOUR_16_CHARACTER_GOOGLE_APP_PASSWORD \
+  GMAIL_FROM_EMAIL=your-account@gmail.com \
+  GMAIL_FROM_NAME="The Visibility Masterclass" \
+  ORGANISER_NOTIFICATION_EMAIL=organiser1@gmail.com,organiser2@gmail.com
 ```
 
 These values must never be placed in `VITE_*` variables or frontend source.
 
-Optional secrets are left absent until you supply credentials. Missing notification configuration is recorded as a failed notification attempt and does not remove a valid registration.
+Use a Google App Password, not your normal Google Account password. SMTP configuration errors and failed deliveries are recorded in `notification_logs`; missing organiser recipient configuration skips the optional organiser notice. A notification failure does not remove a valid registration.
 
-## 6. Configure Resend
+## 6. Configure Gmail SMTP
 
-1. Create a Resend account at <https://resend.com/>.
-2. Create an API key at **API Keys** and use it as `RESEND_API_KEY`.
-3. Verify a sending domain or sender in Resend.
-4. Set `RESEND_FROM_EMAIL` to the verified sender, for example `The Visibility Masterclass <registrations@verified-domain.example>`.
-5. Set `ORGANISER_NOTIFICATION_EMAIL` to the organiser mailbox that should receive new-registration notices.
+1. Enable 2-Step Verification for the Google Account used to send email.
+2. Create a 16-character App Password in the Google Account's **Security** settings. Do not use the account's normal password.
+3. Configure `GMAIL_SMTP_HOST=smtp.gmail.com` and `GMAIL_SMTP_PORT=465`; the function uses a secure TLS connection.
+4. Set `GMAIL_SMTP_USER` to the Gmail account address and `GMAIL_FROM_EMAIL` to that account or a Gmail send-as address configured for it.
+5. Set `GMAIL_FROM_NAME` to `The Visibility Masterclass`.
+6. Set `ORGANISER_NOTIFICATION_EMAIL` to one or more organiser addresses separated by commas. Addresses are trimmed, validated, and deduplicated.
 
-Resend delivery is for participant confirmation and optional organiser notification. Provider IDs and provider errors are saved in `notification_logs`.
+Participant confirmations and organiser notices use the same Nodemailer SMTP implementation. A successful SMTP submission is logged with its message ID when available; SMTP acceptance does not guarantee delivery to the recipient's inbox. Each organiser recipient is sent and logged separately so failed recipients can be retried without sending again to recipients already accepted by SMTP.
 
 ## 7. Configure administrator access
 
@@ -176,8 +181,9 @@ The deploy target must serve `dist/` and support Vite SPA routing. The organiser
 - [ ] `VITE_SUPABASE_URL`
 - [ ] `VITE_SUPABASE_ANON_KEY`
 - [ ] Supabase project linked to CLI
-- [ ] Resend `RESEND_API_KEY`
-- [ ] Resend `RESEND_FROM_EMAIL` using a verified domain/sender
+- [ ] Gmail SMTP App Password stored as a Supabase Edge Function secret
+- [ ] `GMAIL_SMTP_HOST`, `GMAIL_SMTP_PORT`, `GMAIL_SMTP_USER`
+- [ ] `GMAIL_FROM_EMAIL`, `GMAIL_FROM_NAME`
 - [ ] `ORGANISER_NOTIFICATION_EMAIL`
 - [ ] At least one organiser email and auth user added to `admin_users`
 - [ ] Supabase migration and Edge Function deployment verified

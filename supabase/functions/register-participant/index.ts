@@ -1,7 +1,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import {
+  getOrganiserRecipients,
   type NotificationResult,
+  type RecipientDelivery,
   type RegistrationData,
   sendOrganiserEmail,
   sendParticipantEmail,
@@ -222,6 +224,26 @@ async function sendAndLog(
   try {
     const result = await sender(registration);
     if (result === null) return;
+    if (isRecipientDeliveryResult(result)) {
+      for (const delivery of result.deliveries) {
+        const { error: logError } = await supabase
+          .from("notification_logs")
+          .insert({
+            registration_id: registration.id,
+            channel: "email",
+            notification_type: notificationType,
+            recipient: delivery.recipient,
+            provider_message_id: delivery.providerMessageId,
+            delivery_status: delivery.status,
+            error_message: delivery.errorMessage ?? null,
+          });
+        if (logError) {
+          console.error("Organiser notification log insert failed", logError);
+        }
+      }
+      return;
+    }
+
     const { error: logError } = await supabase
       .from("notification_logs")
       .insert({
@@ -229,7 +251,7 @@ async function sendAndLog(
         channel: "email",
         notification_type: notificationType,
         recipient: getNotificationRecipient(registration, notificationType),
-        provider_message_id: result,
+        provider_message_id: result.providerMessageId,
         delivery_status: "sent",
       });
     if (logError) {
@@ -257,9 +279,17 @@ function getNotificationRecipient(
   notificationType: "participant_confirmation" | "organiser_notification",
 ) {
   if (notificationType === "organiser_notification") {
-    return Deno.env.get("ORGANISER_NOTIFICATION_EMAIL") || "";
+    return getOrganiserRecipients().join(", ") ||
+      Deno.env.get("ORGANISER_NOTIFICATION_EMAIL") || "";
   }
   return registration.email;
+}
+
+function isRecipientDeliveryResult(
+  result: NotificationResult,
+): result is { deliveries: RecipientDelivery[] } {
+  return typeof result === "object" && result !== null &&
+    "deliveries" in result;
 }
 
 function parseRegistrationRequest(

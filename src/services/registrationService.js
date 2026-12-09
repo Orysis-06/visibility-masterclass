@@ -27,6 +27,8 @@ export async function submitRegistration(payload) {
     body: { ...payload, idempotencyKey },
   });
 
+  console.log("The data is: ", data);
+
   if (error) {
     console.log(`The error is ${error}`)
     const response = error.context;
@@ -51,7 +53,8 @@ export async function submitRegistration(payload) {
     if (status === 400 || status === 429) {
       throw new Error(responseError || 'Please check your information and try again.');
     }
-    throw new Error('The registration service is temporarily unavailable. Please try again shortly.');
+    throw new Error('Error occured. It is not your fault, it is ours. Please try again shortly.');
+    // throw new Error('The registration service is temporarily unavailable. Please try again shortly.');
   }
 
   if (!data?.ok) {

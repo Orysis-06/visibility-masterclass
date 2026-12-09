@@ -3,7 +3,7 @@ import SectionHeading from "../ui/SectionHeading";
 import { organisers } from "../../constants/eventDetails";
 import { GraduationCap, UserRound } from "lucide-react";
 import logo from "../../assets/logo.jpeg";
-import nsemiwe from "../../assets/nsemiwe.jpeg";
+import nsemiwe from "../../assets/nsemiwe.png";
 
 export default function Organisers() {
   return (

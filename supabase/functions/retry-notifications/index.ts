@@ -1,7 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 import {
+  getOrganiserRecipients,
   type NotificationResult,
+  type RecipientDelivery,
   type RegistrationData,
   sendOrganiserEmail,
   sendParticipantEmail,
@@ -91,15 +93,13 @@ Deno.serve(async (request) => {
   }
   if (!registration) return json({ error: "Registration not found" }, 404);
 
-  const { data: existingSuccess, error: existingSuccessError } = await service
+  const { data: existingSuccesses, error: existingSuccessError } = await service
     .from("notification_logs")
-    .select("id")
+    .select("recipient")
     .eq("registration_id", registration.id)
     .eq("channel", parsed.data.channel)
     .eq("notification_type", parsed.data.notificationType)
-    .eq("delivery_status", "sent")
-    .limit(1)
-    .maybeSingle();
+    .eq("delivery_status", "sent");
   if (existingSuccessError) {
     console.error("Notification history lookup failed", existingSuccessError);
     return json(
@@ -107,14 +107,29 @@ Deno.serve(async (request) => {
       503,
     );
   }
-  if (existingSuccess) return json({ ok: true, duplicate: true });
+  if (
+    parsed.data.notificationType === "participant_confirmation" &&
+    existingSuccesses?.length
+  ) {
+    return json({ ok: true, duplicate: true });
+  }
+  const previouslyDelivered = new Set(
+    (existingSuccesses ?? []).flatMap(({ recipient }) =>
+      recipient.split(",").map((value) => value.trim().toLowerCase()).filter(
+        Boolean,
+      )
+    ),
+  );
 
-  const sender = getSender(parsed.data);
   let result: NotificationResult;
   try {
-    result = await sender(registration);
+    result = parsed.data.notificationType === "organiser_notification"
+      ? await sendOrganiserEmail(registration, [...previouslyDelivered])
+      : await sendParticipantEmail(registration);
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error
+      ? error.message
+      : "Gmail SMTP delivery failed.";
     const { error: logError } = await service.from("notification_logs").insert({
       registration_id: registration.id,
       channel: parsed.data.channel,
@@ -131,13 +146,59 @@ Deno.serve(async (request) => {
   if (result === null) {
     return json({ ok: true, skipped: true });
   }
-  const providerMessageId = result;
+  if (isRecipientDeliveryResult(result)) {
+    if (!result.deliveries.length) {
+      return json({ ok: true, duplicate: true });
+    }
+
+    let hasLogError = false;
+    for (const delivery of result.deliveries) {
+      const { error: logError } = await service.from("notification_logs")
+        .insert(
+          {
+            registration_id: registration.id,
+            channel: parsed.data.channel,
+            notification_type: parsed.data.notificationType,
+            recipient: delivery.recipient,
+            provider_message_id: delivery.providerMessageId,
+            delivery_status: delivery.status,
+            error_message: delivery.errorMessage ?? null,
+            attempt_count: 2,
+          },
+        );
+      if (logError) {
+        hasLogError = true;
+        console.error(
+          "Failed to log organiser notification delivery",
+          logError,
+        );
+      }
+    }
+    if (hasLogError) {
+      return json(
+        { error: "Some notification deliveries could not be logged" },
+        500,
+      );
+    }
+    if (result.deliveries.some((delivery) => delivery.status === "failed")) {
+      return json(
+        {
+          ok: false,
+          error:
+            "One or more organiser emails failed; retry the failed deliveries.",
+        },
+        502,
+      );
+    }
+    return json({ ok: true });
+  }
+
   const { error: logError } = await service.from("notification_logs").insert({
     registration_id: registration.id,
     channel: parsed.data.channel,
     notification_type: parsed.data.notificationType,
     recipient: getNotificationRecipient(registration, parsed.data),
-    provider_message_id: providerMessageId,
+    provider_message_id: result.providerMessageId,
     delivery_status: "sent",
     attempt_count: 2,
   });
@@ -151,23 +212,22 @@ Deno.serve(async (request) => {
   return json({ ok: true });
 });
 
-function getSender(
-  request: RetryRequest,
-): (registration: RegistrationData) => Promise<NotificationResult> {
-  if (request.notificationType === "organiser_notification") {
-    return sendOrganiserEmail;
-  }
-  return sendParticipantEmail;
-}
-
 function getNotificationRecipient(
   registration: RegistrationData,
   request: RetryRequest,
 ): string {
   if (request.notificationType === "organiser_notification") {
-    return Deno.env.get("ORGANISER_NOTIFICATION_EMAIL") || "";
+    return getOrganiserRecipients().join(", ") ||
+      Deno.env.get("ORGANISER_NOTIFICATION_EMAIL") || "";
   }
   return registration.email;
+}
+
+function isRecipientDeliveryResult(
+  result: NotificationResult,
+): result is { deliveries: RecipientDelivery[] } {
+  return typeof result === "object" && result !== null &&
+    "deliveries" in result;
 }
 
 function parseRetryRequest(

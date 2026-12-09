@@ -31,9 +31,9 @@ export default function Footer() {
           </strong>
         </div>
         <p className="footer-copyright">© 2026 The Visibility Masterclass</p>
-        <a className="organiser-login-link" href="#/organiser/login">
+        {/* <a className="organiser-login-link" href="#/organiser/login">
           Organiser login
-        </a>
+        </a> */}
         <a className="back-top" href="#home" aria-label="Back to top">
           <ArrowUp />
         </a>
