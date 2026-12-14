@@ -2319,28 +2319,28 @@ textarea {
     padding: 0 20px 36px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .organiser-login-page {
-    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: clip;
   }
   .organiser-login-aside {
-    min-height: 270px;
-    padding: 26px 24px;
-  }
-  .organiser-login-event {
-    margin: 38px 0;
-  }
-  .organiser-login-event h1 {
-    font-size: 38px;
-  }
-  .organiser-login-event-details {
-    margin-top: 20px;
-    gap: 6px;
+    display: none;
   }
   .organiser-login-panel {
-    min-height: auto;
-    padding: 28px 16px 42px;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
   }
+  .organiser-login-card {
+    width: min(90vw, 430px);
+    max-width: 100%;
+  }
+}
+@media (max-width: 760px) {
   .dashboard-app {
     display: block;
   }

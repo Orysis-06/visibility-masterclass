@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff, LockKeyhole, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { EVENT } from "../constants/eventDetails";
 
 export default function LoginPage({ onLogin, submitting }) {

@@ -3,6 +3,7 @@ import Container from "../layout/Container";
 import SectionHeading from "../ui/SectionHeading";
 import mwinasa from "../../assets/mwinsa.jpeg";
 import sheppa from "../../assets/sheppa.jpeg";
+import ackim from "../../assets/ackim.jpeg";
 
 const speakers = [
   {
@@ -16,6 +17,12 @@ const speakers = [
     image: sheppa,
     topic: "Turning Followers Into Customers.",
     imageAlt: "Sheppa Mark Kalunga",
+  },
+  {
+    name: "Ackim Kavie",
+    image: ackim,
+    topic: "Building a Social Media Image.",
+    imageAlt: "Ackim Kavie",
   },
 ];
 
