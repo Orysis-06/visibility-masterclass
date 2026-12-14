@@ -6,7 +6,7 @@ import sheppa from "../../assets/sheppa.jpeg";
 
 const speakers = [
   {
-    name: "Mwinasa Chifwaila",
+    name: "Mwinsa Chifwaila",
     image: mwinasa,
     topic: "Handling Backlash and Negative Feedback.",
     imageAlt: "Mwinasa Chifwaila",
