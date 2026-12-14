@@ -21,7 +21,7 @@ const speakers = [
   {
     name: "Ackim Kavie",
     image: ackim,
-    topic: "Building a Social Media Image.",
+    topic: "Building A Social Media Image.",
     imageAlt: "Ackim Kavie",
   },
 ];
