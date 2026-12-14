@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Download, RefreshCw } from "lucide-react";
+import { Download } from "lucide-react";
+// import { Download, RefreshCw } from "lucide-react";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSidebar from "../components/dashboard/DashboardSidebar";
 import RegistrationDetailsDialog from "../components/dashboard/RegistrationDetailsDialog";
 import RegistrationFilters from "../components/dashboard/RegistrationFilters";
 import RegistrationsTable from "../components/dashboard/RegistrationsTable";
-import SummaryCards from "../components/dashboard/SummaryCards";
-import { EVENT } from "../constants/eventDetails";
+// import SummaryCards from "../components/dashboard/SummaryCards";
+// import { EVENT } from "../constants/eventDetails";
 import {
   REGISTRATIONS_PAGE_SIZE,
-  useDashboardSummary,
+  // useDashboardSummary,
   useRegistrations,
 } from "../hooks/useRegistrations";
 import {
@@ -38,16 +39,16 @@ function hasActiveFilters(filters) {
   );
 }
 
-export default function DashboardPage({ user, onLogout }) {
+export default function DashboardPage({ onLogout }) {
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
-  const [activeSection, setActiveSection] = useState("overview");
+  const [activeSection, setActiveSection] = useState("registrations");
   const [selectedRegistration, setSelectedRegistration] = useState(null);
   const [exporting, setExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState("");
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
-  const summary = useDashboardSummary();
+  // const summary = useDashboardSummary();
   const registrations = useRegistrations(filters, page);
 
   const applyFilters = (nextFilters) => {
@@ -63,10 +64,10 @@ export default function DashboardPage({ user, onLogout }) {
     });
   };
 
-  const refreshDashboard = () => {
-    summary.reload();
-    registrations.reload();
-  };
+  // const refreshDashboard = () => {
+  //   summary.reload();
+  //   registrations.reload();
+  // };
 
   const exportCsv = async () => {
     setExporting(true);
@@ -101,12 +102,17 @@ export default function DashboardPage({ user, onLogout }) {
 
   return (
     <div className="dashboard-app">
-      <DashboardSidebar activeSection={activeSection} onNavigate={navigateTo} />
+      <DashboardSidebar
+        activeSection={activeSection}
+        onNavigate={navigateTo}
+        onLogout={logout}
+        loggingOut={loggingOut}
+      />
       <main className="dashboard-main">
-        <DashboardHeader user={user} onLogout={logout} loggingOut={loggingOut} />
+        <DashboardHeader />
         {logoutError && <p className="dashboard-alert" role="alert">{logoutError}</p>}
 
-        <section className="dashboard-event-banner" id="dashboard-overview">
+        {/* <section className="dashboard-event-banner" id="dashboard-overview">
           <div>
             <span className="organiser-eyebrow">EVENT OVERVIEW</span>
             <h2>{EVENT.name}</h2>
@@ -117,9 +123,9 @@ export default function DashboardPage({ user, onLogout }) {
             <span>{EVENT.time}</span>
             <span>{EVENT.venue}</span>
           </div>
-        </section>
+        </section> */}
 
-        <section className="dashboard-section" aria-labelledby="summary-title">
+        {/* <section className="dashboard-section" aria-labelledby="summary-title">
           <div className="dashboard-section-heading">
             <div>
               <span className="organiser-eyebrow">AT A GLANCE</span>
@@ -145,7 +151,7 @@ export default function DashboardPage({ user, onLogout }) {
             summary={summary.summary}
             loading={summary.loading || Boolean(summary.error)}
           />
-        </section>
+        </section> */}
 
         <section
           className="dashboard-section dashboard-registrations-section"
@@ -158,7 +164,7 @@ export default function DashboardPage({ user, onLogout }) {
               <h2 id="registrations-title">Registrations</h2>
               <p>Search, review and export participant information.</p>
             </div>
-            <button
+            {/* <button
               className="organiser-button organiser-button-primary"
               type="button"
               onClick={exportCsv}
@@ -168,7 +174,7 @@ export default function DashboardPage({ user, onLogout }) {
                 ? <span className="organiser-spinner organiser-spinner-small" aria-hidden="true" />
                 : <Download size={16} aria-hidden="true" />}
               {exporting ? "Preparing CSV…" : "Export CSV"}
-            </button>
+            </button> */}
           </div>
 
           {exportMessage && (

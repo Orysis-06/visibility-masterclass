@@ -1679,29 +1679,33 @@ textarea {
 .dashboard-app {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   background: #f5f7fb;
 }
 .dashboard-sidebar {
   position: sticky;
+  z-index: 20;
   top: 0;
   height: 100vh;
-  padding: 28px 18px 22px;
+  padding: 28px 12px 22px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   color: white;
   background: var(--navy);
 }
 .dashboard-brand {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 0 7px 30px;
+  justify-content: center;
+  padding: 0 0 30px;
   color: white;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  line-height: 1.35;
+  text-decoration: none;
+}
+.dashboard-brand > span:last-child {
+  display: none;
 }
 .dashboard-brand strong {
   display: block;
@@ -1720,22 +1724,22 @@ textarea {
   letter-spacing: 0;
 }
 .dashboard-sidebar-caption {
-  padding: 14px 10px 9px;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
+  display: none;
 }
 .dashboard-side-nav {
+  width: 100%;
   display: grid;
-  gap: 5px;
+  gap: 8px;
 }
 .dashboard-side-nav button {
+  position: relative;
+  width: 44px;
   min-height: 44px;
-  padding: 0 11px;
+  margin-inline: auto;
+  padding: 0;
   display: flex;
   align-items: center;
-  gap: 11px;
+  justify-content: center;
   border: 0;
   border-radius: 6px;
   color: rgba(255, 255, 255, 0.74);
@@ -1744,6 +1748,13 @@ textarea {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+}
+.dashboard-side-nav button:focus-visible,
+.dashboard-brand:focus-visible,
+.dashboard-event-chip:focus-visible,
+.dashboard-sidebar-logout:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
 }
 .dashboard-side-nav button:hover,
 .dashboard-side-nav button.active {
@@ -1754,24 +1765,62 @@ textarea {
   box-shadow: inset 3px 0 var(--yellow);
 }
 .dashboard-event-chip {
+  position: relative;
   margin-top: auto;
-  padding: 14px 12px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 7px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
   color: var(--yellow);
 }
 .dashboard-event-chip span {
-  display: grid;
-  gap: 5px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 10px;
+  display: none;
 }
-.dashboard-event-chip strong {
-  color: white;
-  font-size: 10px;
+.dashboard-sidebar-logout {
+  position: relative;
+  width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
+  margin-top: 12px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+.dashboard-sidebar [data-tooltip]::after {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  left: calc(100% + 10px);
+  padding: 7px 10px;
+  border: 1px solid #e4e9f1;
+  border-radius: 5px;
+  color: var(--navy);
+  background: white;
+  box-shadow: 0 8px 20px rgba(8, 20, 45, 0.16);
+  content: attr(data-tooltip);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-4px, -50%);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s ease;
+}
+.dashboard-sidebar [data-tooltip]:hover::after,
+.dashboard-sidebar [data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
 }
 .dashboard-main {
   width: 100%;
@@ -1787,6 +1836,9 @@ textarea {
   justify-content: space-between;
   gap: 18px;
   border-bottom: 1px solid #e4e9f1;
+}
+.dashboard-header:empty {
+  display: none;
 }
 .dashboard-header h1 {
   margin: 4px 0 0;
@@ -2137,12 +2189,17 @@ textarea {
   background: rgba(8, 20, 45, 0.58);
 }
 .registration-dialog {
-  width: min(760px, 100%);
-  max-height: min(88vh, 820px);
+  width: min(90vw, 1440px);
+  height: min(88vh, 960px);
   overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   border-radius: 10px;
   background: white;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+.registration-dialog::-webkit-scrollbar {
+  display: none;
 }
 .registration-dialog-header {
   padding: 22px 24px;
@@ -2180,14 +2237,14 @@ textarea {
 }
 .registration-details-grid {
   margin: 0;
-  padding: 12px 24px 24px;
+  padding: 18px 36px 36px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
 }
 .registration-detail {
   min-width: 0;
-  padding: 13px 0;
+  padding: 18px 0;
   border-bottom: 1px solid #edf0f4;
 }
 .registration-detail dt {
@@ -2206,7 +2263,7 @@ textarea {
 }
 @media (max-width: 1100px) {
   .dashboard-app {
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns: 80px minmax(0, 1fr);
   }
   .registration-filter-grid {
     grid-template-columns: repeat(3, minmax(120px, 1fr));
@@ -2246,34 +2303,17 @@ textarea {
     font-weight: 800;
     text-transform: uppercase;
   }
+  .registration-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 761px) and (max-width: 900px) {
   .dashboard-app {
-    display: block;
-  }
-  .dashboard-sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-    padding: 14px 16px 10px;
-  }
-  .dashboard-brand {
-    padding: 0 2px 12px;
-  }
-  .dashboard-sidebar-caption,
-  .dashboard-event-chip {
-    display: none;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
   }
   .dashboard-side-nav {
-    grid-template-columns: repeat(2, max-content);
-    gap: 6px;
-  }
-  .dashboard-side-nav button {
-    min-height: 40px;
-    padding: 0 10px;
-  }
-  .dashboard-side-nav button.active {
-    box-shadow: inset 0 -2px var(--yellow);
+    grid-template-columns: 1fr;
   }
   .dashboard-main {
     padding: 0 20px 36px;
@@ -2304,31 +2344,60 @@ textarea {
   .dashboard-app {
     display: block;
   }
+  .registration-dialog-backdrop {
+    padding: 16px;
+  }
+  .registration-dialog {
+    width: calc(100vw - 32px);
+    height: min(90vh, 900px);
+  }
+  .registration-dialog-header {
+    padding: 20px;
+  }
+  .registration-details-grid {
+    padding: 12px 20px 24px;
+    column-gap: 24px;
+  }
   .dashboard-sidebar {
     position: static;
     width: 100%;
     height: auto;
-    padding: 14px 16px 10px;
+    padding: 10px 12px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
   }
   .dashboard-brand {
-    padding: 0 2px 12px;
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0;
   }
   .dashboard-sidebar-caption,
   .dashboard-event-chip {
     display: none;
   }
   .dashboard-side-nav {
-    grid-template-columns: repeat(2, max-content);
+    width: auto;
+    flex: 0 1 auto;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 44px;
     gap: 6px;
-    overflow-x: auto;
   }
   .dashboard-side-nav button {
-    min-height: 38px;
-    padding: 0 9px;
-    font-size: 11px;
+    margin: 0;
   }
-  .dashboard-side-nav button.active {
-    box-shadow: inset 0 -2px var(--yellow);
+  .dashboard-sidebar-logout {
+    margin: 0 0 0 auto;
+  }
+  .dashboard-sidebar [data-tooltip="Sign Out"]::after {
+    right: calc(100% + 10px);
+    left: auto;
+    transform: translate(4px, -50%);
+  }
+  .dashboard-sidebar [data-tooltip="Sign Out"]:hover::after,
+  .dashboard-sidebar [data-tooltip="Sign Out"]:focus-visible::after {
+    transform: translate(0, -50%);
   }
   .dashboard-main {
     padding: 0 16px 36px;

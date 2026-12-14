@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import {
-  fetchDashboardSummary,
+  // fetchDashboardSummary,
   fetchRegistrations,
 } from "../services/dashboardService";
 
 export const REGISTRATIONS_PAGE_SIZE = 25;
 
+/*
 export function useDashboardSummary() {
   const [result, setResult] = useState({ requestId: -1, summary: null, error: "" });
   const [reloadCount, setReloadCount] = useState(0);
@@ -39,6 +40,7 @@ export function useDashboardSummary() {
     reload: () => setReloadCount((count) => count + 1),
   };
 }
+*/
 
 export function useRegistrations(filters, page) {
   const [result, setResult] = useState({ requestKey: "", registrations: [], total: 0, error: "" });

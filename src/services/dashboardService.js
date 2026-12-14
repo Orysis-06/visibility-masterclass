@@ -1,4 +1,4 @@
-import { attendanceOptions } from "../constants/formOptions";
+// import { attendanceOptions } from "../constants/formOptions";
 import {
   isSupabaseConfigured,
   supabase,
@@ -24,7 +24,7 @@ const REGISTRATION_COLUMNS = [
   "registered_at",
 ].join(", ");
 
-const EVENT_TIME_ZONE = "Africa/Johannesburg";
+// const EVENT_TIME_ZONE = "Africa/Johannesburg";
 const EVENT_SLUG = "visibility-masterclass-2026";
 const EXPORT_PAGE_SIZE = 500;
 let eventIdRequest;
@@ -105,6 +105,7 @@ async function getEventId(client) {
   return eventIdRequest;
 }
 
+/*
 function getEventDayStart(now = new Date()) {
   const dateParts = new Intl.DateTimeFormat("en-CA", {
     timeZone: EVENT_TIME_ZONE,
@@ -163,6 +164,7 @@ export async function fetchDashboardSummary() {
     })),
   };
 }
+*/
 
 export async function fetchRegistrations({
   filters,

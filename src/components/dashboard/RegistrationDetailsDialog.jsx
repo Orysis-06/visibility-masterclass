@@ -49,6 +49,7 @@ export default function RegistrationDetailsDialog({ registration, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="registration-details-title"
+        tabIndex={0}
       >
         <header className="registration-dialog-header">
           <div>
@@ -56,7 +57,7 @@ export default function RegistrationDetailsDialog({ registration, onClose }) {
             <h2 id="registration-details-title">
               {registration.full_name || "Participant"}
             </h2>
-            <span className="registration-id">Registration ID: {registration.id}</span>
+            {/* <span className="registration-id">Registration ID: {registration.id}</span> */}
           </div>
           <button
             className="dialog-close-button"

@@ -19,7 +19,7 @@ async function isActiveOrganiser(client, user) {
     .maybeSingle();
 
   if (error) {
-    throw new Error("Unable to verify organiser access. Please try again.");
+    throw new Error("Error occured. Please try again.");
   }
 
   const authEmail = user.email?.trim().toLowerCase();
@@ -33,7 +33,7 @@ async function isActiveOrganiser(client, user) {
 async function clearSession(client) {
   const { error } = await client.auth.signOut();
   if (error) {
-    throw new Error("Unable to end the unauthorised session.");
+    throw new Error("Error occured. Please try again.");
   }
 }
 
