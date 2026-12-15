@@ -162,7 +162,7 @@ export default function DashboardPage({ onLogout }) {
             <div>
               <span className="organiser-eyebrow">PARTICIPANT RECORDS</span>
               <h2 id="registrations-title">Registrations</h2>
-              <p>Search, review and export participant information.</p>
+              <p>Search and review information.</p>
             </div>
             {/* <button
               className="organiser-button organiser-button-primary"

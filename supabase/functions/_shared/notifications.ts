@@ -114,8 +114,7 @@ export async function sendOrganiserEmail(
           to: recipient,
           subject: "New registration: The Visibility Masterclass",
           html: `<p>A new participant registered: <b>${participantName}</b></p>
-             <p>Email: ${participantEmail}<br>Phone: ${participantPhone}</p>
-             <p>Registration ID: ${registration.id}</p>`,
+             <p>Email: ${participantEmail}<br>Phone: ${participantPhone}</p>`,
         });
         deliveries.push({
           recipient,
