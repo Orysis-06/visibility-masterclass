@@ -236,7 +236,7 @@ export async function sendReminderEmail(
 
         <p>
             <strong>${copy.headline}</strong>
-        </>
+        </p>
         
         <p>
             The Visibility Masterclass is almost here.

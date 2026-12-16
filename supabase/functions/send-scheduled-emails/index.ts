@@ -18,12 +18,12 @@ const SCHEDULE: {
   {
     stage: "day1_5h",
     sendAt: "2026-12-16T13:37:00Z",
-    expiresAt: "2026-12-16T16:25:00",
+    expiresAt: "2026-12-16T16:25:00Z",
   },
   {
     stage: "day1_3h",
     sendAt: "2026-12-16T14:00:00Z",
-    expiresAt: "2026-12-16T16:25:00",
+    expiresAt: "2026-12-16T16:25:00Z",
   },
   {
     stage: "day1_30m",
