@@ -81,7 +81,7 @@ function emailShell(body: string): string {
         <html>
             <head>
                 <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0"
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
             </head>
 
             <body style="
@@ -99,7 +99,7 @@ function emailShell(body: string): string {
                 overflow:hidden;
             ">
             <div style=" background:#062971; padding:28px; color:#ffffff;">
-            <h1 style="margin:0; font-size; 24px">
+            <h1 style="margin:0; font-size: 24px">
                 The Visibility Masterclass
             </h1>
             <p style="
@@ -231,7 +231,7 @@ export async function sendReminderEmail(
 
         <p>
             <strong>${copy.headline}</strong>
-        </>
+        </p>
         
         <p>
             The Visibility Masterclass is almost here. We are looking forward to having you with us.
@@ -261,7 +261,7 @@ export async function sendReminderEmail(
             </p>
 
             <p>
-                <a href="${safeLink}">${safeLink}></a>
+                <a href="${safeLink}">${safeLink}</a>
             </p>
 
             <p>
