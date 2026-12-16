@@ -8,7 +8,7 @@ select cron.schedule(
     
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
-      'Authorization', 'Bearer <CRON_SECRET>'
+      'Authorization', 'Bearer 3nTNPa6zlHutHjX5Xl19aO4t2iafJH+ofWJP+oEB9Qo='
     ),
     body := '{}'::jsonb
   );
