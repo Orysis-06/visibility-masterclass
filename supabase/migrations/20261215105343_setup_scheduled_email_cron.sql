@@ -3,8 +3,8 @@ select cron.schedule(
   '*/5 * * * *',
   $$
   select net.http_post(
-    url := 'https://lxuecdpnglrheqlpteyh.supabase.co/functions/v1/send-scheduled-emails',
-    -- url := 'https://ycowseuwtcgqvrseiuoy.supabase.co/functions/v1/send-scheduled-emails',
+    -- url := 'https://lxuecdpnglrheqlpteyh.supabase.co/functions/v1/send-scheduled-emails',
+    url := 'https://ycowseuwtcgqvrseiuoy.supabase.co/functions/v1/send-scheduled-emails',
     
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
