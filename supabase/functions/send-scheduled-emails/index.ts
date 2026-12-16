@@ -16,6 +16,11 @@ const SCHEDULE: {
   expiresAt: string;
 }[] = [
   {
+    stage: "day1_5h",
+    sendAt: "2026-12-16T13:45:00Z",
+    expiresAt: "2026-12-16T16:25:00",
+  },
+  {
     stage: "day1_3h",
     sendAt: "2026-12-16T14:00:00Z",
     expiresAt: "2026-12-16T16:25:00",
@@ -197,9 +202,8 @@ Deno.serve(async (req: Request) => {
       } catch (error) {
         // 10. Record failed delivery.
 
-        const errorMessage = error instanceof Error
-          ? error.message
-          : "Unknown delivery error.";
+        const errorMessage =
+          error instanceof Error ? error.message : "Unknown delivery error.";
 
         console.error(
           "Email delivery failed:",
