@@ -1,3 +1,4 @@
+
 import nodemailer from "npm:nodemailer@9.1.1";
 
 //............................................
@@ -5,7 +6,6 @@ import nodemailer from "npm:nodemailer@9.1.1";
 //............................................
 
 const GOOGLE_MEET_LINK = "https://meet.google.com/sax-rvhm-uwh";
-// const GOOGLE_MEET_LINK_DAY2 = https://meet.google.com/mgy-yfir-kne;
 
 export type RegistrationData = {
   id: string;
@@ -14,7 +14,11 @@ export type RegistrationData = {
   phone: string | null;
 };
 
-export type ReminderStage = "day1_3h" | "day1_30m" | "day2_3h" | "day2_30m";
+export type ReminderStage =
+  | "day1_3h"
+  | "day1_30m"
+  | "day2_3h"
+  | "day2_30m";
 
 export type ScheduledStage = ReminderStage | "thank_you";
 
@@ -36,30 +40,30 @@ const REMINDER_COPY: Record<
   }
 > = {
   day1_3h: {
-    subject: "Starting in 1 hour: The Visibility Masterclass – Day 1",
-    headline: "Day 1 starts in about 1 hour",
+    subject: "Starting in 25 minutes: The Visibility Masterclass – Day 1",
+    headline: "Day 1 starts in 25 minutes",
     when: "16 December 2026, 19:00–20:00 CAT",
   },
   day1_30m: {
-    subject: "Starting in 30 minutes: The Visibility Masterclass – Day 1",
-    headline: "Day 1 starts in about 30 minutes",
+    subject: "Starting in 10 minutes: The Visibility Masterclass – Day 1",
+    headline: "Day 1 starts in 10 minutes",
     when: "16 December 2026, 19:00–20:00 CAT",
   },
   day2_3h: {
-    subject: "Starting in 3 hours: The Visibility Masterclass - Day 2",
+    subject: "Starting in 3 hours: The Visibility Masterclass – Day 2",
     headline: "Day 2 starts in about 3 hours",
-    when: "17 December 2026, 19:00-20:00 CAT",
+    when: "17 December 2026, 19:00–20:00 CAT",
   },
   day2_30m: {
-    subject: "Starting in 30 minutes: The Visibility Masterclass - Day 2",
+    subject: "Starting in 30 minutes: The Visibility Masterclass – Day 2",
     headline: "Day 2 starts in about 30 minutes",
-    when: "17 December 2026, 19:00-20:00 CAT",
+    when: "17 December 2026, 19:00–20:00 CAT",
   },
 };
 
-//.........................................
+//............................................
 // HTML UTILITIES
-//.........................................
+//............................................
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -77,60 +81,67 @@ function escapeHtml(value: string): string {
 
 function emailShell(body: string): string {
   return `
-        <!DOCTYPE html>
-        <html>
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            </head>
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
 
-            <body style="
-                margin:0; 
-                padding:24px; 
-                background:#f4f6fa; 
-                font-family: Arial,sans-serif;
-                color:#121126;
-            ">
-            <div style="
-                max-width:640px;
-                margin:auto;
-                background:#ffffff;
-                border-radius:8px;
-                overflow:hidden;
-            ">
-            <div style=" background:#062971; padding:28px; color:#ffffff;">
-            <h1 style="margin:0; font-size: 24px">
-                The Visibility Masterclass
+      <body style="
+        margin:0;
+        padding:24px;
+        background:#f4f6fa;
+        font-family:Arial,sans-serif;
+        color:#121126;
+      ">
+        <div style="
+          max-width:640px;
+          margin:auto;
+          background:#ffffff;
+          border-radius:8px;
+          overflow:hidden;
+        ">
+          <div style="
+            background:#062971;
+            padding:28px;
+            color:#ffffff;
+          ">
+            <h1 style="margin:0; font-size:24px">
+              The Visibility Masterclass
             </h1>
-            <p style="
-                margin: 8px 0 0;
-                color:#f6c004;
-                font-weight:bold;
-            ">
-               Learn. Position. Grow.
-            </p>
-            </div>
-            
-            <div style="padding:28px; line-height:1.7"> ${body} </div>
-            <div style="
-                background:#f4f6fa; 
-                padding:18px 28px; 
-                font-size: 12px; 
-                color:#666; 
-                text-align: center;
-            "> 
-                The Visibility Masterclass Team 
-            </div>
 
-            </div>
-            </body>
-            </html>
-    `;
+            <p style="
+              margin:8px 0 0;
+              color:#f6c004;
+              font-weight:bold;
+            ">
+              Learn. Position. Grow.
+            </p>
+          </div>
+
+          <div style="padding:28px; line-height:1.7">
+            ${body}
+          </div>
+
+          <div style="
+            background:#f4f6fa;
+            padding:18px 28px;
+            font-size:12px;
+            color:#666;
+            text-align:center;
+          ">
+            The Visibility Masterclass Team
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
 }
 
-//.........................................
+//............................................
 // GMAIL SMTP CONFIGURATION
-//.........................................
+//............................................
 
 function createGmailTransport() {
   const host = Deno.env.get("GMAIL_SMTP_HOST");
@@ -160,7 +171,10 @@ function createGmailTransport() {
     host,
     port,
     secure: true,
-    auth: { user, pass: appPassword },
+    auth: {
+      user,
+      pass: appPassword,
+    },
     connectionTimeout: 15000,
     greetingTimeout: 15000,
     socketTimeout: 30000,
@@ -175,9 +189,9 @@ function createGmailTransport() {
   };
 }
 
-//.........................................
+//............................................
 // GENERIC HTML EMAIL SENDER
-//.........................................
+//............................................
 
 async function sendHtmlEmail(
   to: string,
@@ -212,9 +226,9 @@ async function sendHtmlEmail(
   }
 }
 
-//.........................................
+//............................................
 // REMINDER EMAIL
-//.........................................
+//............................................
 
 export async function sendReminderEmail(
   registration: RegistrationData,
@@ -225,70 +239,72 @@ export async function sendReminderEmail(
   const safeLink = escapeHtml(meetlink);
 
   const html = emailShell(`
-        <p>
-            Hi there,
-        </p>
+    <p>
+      Hi ${escapeHtml(registration.full_name)},
+    </p>
 
-        <p>
-            <strong>${copy.headline}</strong>
-        </p>
-        
-        <p>
-            The Visibility Masterclass is almost here. We are looking forward to having you with us.
-        </p>
+    <p>
+      <strong>${copy.headline}</strong>
+    </p>
 
-        <p>
-             The first day of the Visibility Masterclass is on today at 19.00 - 20.00<br>
-        </p>
+    <p>
+      The Visibility Masterclass is almost here.
+      We are looking forward to having you with us.
+    </p>
 
-        <div style="margin: 26px 0; text-align:center">
-            <a href="${safeLink}" style="
-                display:inline-block;
-                background:#f6c004;
-                color:#121126;
-                padding: 14px 26px;
-                border-radius:6px;
-                text-decoration:none;
-                font-weight:bold;
-            "
-            >
-                Join on Google Meet
-            </a>
-            </div>
+    <p>
+      <strong>Session:</strong> ${copy.when}
+    </p>
 
-            <p>
-                Alternatively, copy this link into your browser:
-            </p>
+    <div style="margin:26px 0; text-align:center">
+      <a href="${safeLink}" style="
+        display:inline-block;
+        background:#f6c004;
+        color:#121126;
+        padding:14px 26px;
+        border-radius:6px;
+        text-decoration:none;
+        font-weight:bold;
+      ">
+        Join on Google Meet
+      </a>
+    </div>
 
-            <p>
-                <a href="${safeLink}">${safeLink}</a>
-            </p>
+    <p>
+      Alternatively, copy this link into your browser:
+    </p>
 
-            <p>
-                Please join a few minutes early. <br/> We look forward to seeing you!
-            </p>
-        `);
+    <p>
+      <a href="${safeLink}">${safeLink}</a>
+    </p>
+
+    <p>
+      Please join a few minutes early.
+      We look forward to seeing you!
+    </p>
+  `);
 
   return sendHtmlEmail(registration.email, copy.subject, html);
 }
 
-//.........................................
+//............................................
 // THANK-YOU EMAIL
-//.........................................
+//............................................
 
 export async function sendThankYouEmail(
   registration: RegistrationData,
 ): Promise<NotificationResult> {
   const html = emailShell(`
-      <p>
-        Hello ${escapeHtml(registration.full_name)},
-      </p>
+    <p>
+      Hello ${escapeHtml(registration.full_name)},
+    </p>
 
-      <p>
-        Thank you for being part of <strong>The Visibility Masterclass</strong>
-      <p/>
+    <p>
+      Thank you for being part of
+      <strong>The Visibility Masterclass</strong>.
+    </p>
 
-      <p>
+    <p>
       We hope the sessions gave you valuable insights
       to help you learn, position and grow your visibility.
     </p>
@@ -306,7 +322,7 @@ export async function sendThankYouEmail(
       Warm regards,<br>
       <strong>The Visibility Masterclass Team</strong>
     </p>
-    `);
+  `);
 
   return sendHtmlEmail(
     registration.email,

@@ -1,14 +1,20 @@
+
 import { createClient } from "@supabase/supabase-js";
 
 import {
   sendReminderEmail,
   sendThankYouEmail,
 } from "../_shared/scheduledEmails.ts";
+
 import type {
   RegistrationData,
   ReminderStage,
   ScheduledStage,
 } from "../_shared/scheduledEmails.ts";
+
+//............................................
+// SCHEDULE
+//............................................
 
 const SCHEDULE: {
   stage: ScheduledStage;
@@ -17,13 +23,13 @@ const SCHEDULE: {
 }[] = [
   {
     stage: "day1_3h",
-    sendAt: "2026-12-16T16:15:00Z",
-    expiresAt: "2026-12-16T16:30:00Z",
+    sendAt: "2026-12-16T16:35:00Z",
+    expiresAt: "2026-12-16T16:50:00Z",
   },
   {
     stage: "day1_30m",
-    sendAt: "2026-12-16T16:32:00Z",
-    expiresAt: "2026-12-16T16:55:00Z",
+    sendAt: "2026-12-16T16:50:00Z",
+    expiresAt: "2026-12-16T17:00:00Z",
   },
   {
     stage: "day2_3h",
@@ -42,22 +48,22 @@ const SCHEDULE: {
   },
 ];
 
-//.........................................
+//............................................
 // RESPONSE HELPER
-//.........................................
+//............................................
 
 function jsonResponse(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      "content-Type": "application/json",
+      "Content-Type": "application/json",
     },
   });
 }
 
-//.........................................
+//............................................
 // EDGE FUNCTION
-//.........................................
+//............................................
 
 Deno.serve(async (req: Request) => {
   // 1. Authenticate the Cron request.
@@ -77,7 +83,10 @@ Deno.serve(async (req: Request) => {
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
   if (!supabaseUrl || !serviceRoleKey) {
-    return jsonResponse({ error: "Missing Supabase configuration." }, 500);
+    return jsonResponse(
+      { error: "Missing Supabase configuration." },
+      500,
+    );
   }
 
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
@@ -92,7 +101,8 @@ Deno.serve(async (req: Request) => {
   const now = Date.now();
 
   const dueStages = SCHEDULE.filter((item) => {
-    return now >= Date.parse(item.sendAt) && now < Date.parse(item.expiresAt);
+    return now >= Date.parse(item.sendAt) &&
+      now < Date.parse(item.expiresAt);
   });
 
   if (dueStages.length === 0) {
@@ -111,7 +121,10 @@ Deno.serve(async (req: Request) => {
   if (registrationError) {
     console.error("Registration retrieval failed:", registrationError);
 
-    return jsonResponse({ error: "Could not retrieve registrations." }, 500);
+    return jsonResponse(
+      { error: "Could not retrieve registrations." },
+      500,
+    );
   }
 
   // 5. Delivery summary.
@@ -170,7 +183,7 @@ Deno.serve(async (req: Request) => {
 
         // 9. Mark the email as sent.
 
-        const { error: updateError } = await supabase
+        const { data: updatedRows, error: updateError } = await supabase
           .from("scheduled_email_log")
           .update({
             status: "sent",
@@ -178,9 +191,10 @@ Deno.serve(async (req: Request) => {
             error_message: null,
           })
           .eq("registration_id", registration.id)
-          .eq("stage", stage);
+          .eq("stage", stage)
+          .select("registration_id");
 
-        if (updateError) {
+        if (updateError || !updatedRows || updatedRows.length !== 1) {
           console.error(
             "Email was sent but the log update failed:",
             registration.id,
@@ -208,17 +222,25 @@ Deno.serve(async (req: Request) => {
           errorMessage,
         );
 
-        const { error: failureUpdateError } = await supabase
+        const { data: failedRows, error: failureUpdateError } = await supabase
           .from("scheduled_email_log")
           .update({
             status: "failed",
             error_message: errorMessage.slice(0, 1000),
           })
           .eq("registration_id", registration.id)
-          .eq("stage", stage);
+          .eq("stage", stage)
+          .select("registration_id");
 
-        if (failureUpdateError) {
-          console.error("Could not save failure record:", failureUpdateError);
+        if (
+          failureUpdateError ||
+          !failedRows ||
+          failedRows.length !== 1
+        ) {
+          console.error(
+            "Could not save failure record:",
+            failureUpdateError,
+          );
         }
 
         summary[stage].failed++;
