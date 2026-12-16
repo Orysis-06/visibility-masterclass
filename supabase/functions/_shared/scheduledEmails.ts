@@ -14,7 +14,7 @@ export type RegistrationData = {
   phone: string | null;
 };
 
-export type ReminderStage = "day1_5h" | "day1_3h" | "day1_30m" | "day2_3h" | "day2_30m";
+export type ReminderStage = "day1_3h" | "day1_30m" | "day2_3h" | "day2_30m";
 
 export type ScheduledStage = ReminderStage | "thank_you";
 
@@ -35,11 +35,6 @@ const REMINDER_COPY: Record<
     when: string;
   }
 > = {
-    day1_5h: {
-    subject: "Starting in 5 hours: The Visibility Masterclass – Day 5",
-    headline: "Day 1 starts in about 5 hours",
-    when: "16 December 2026, 19:00–20:00 CAT",
-    },
   day1_3h: {
     subject: "Starting in 3 hours: The Visibility Masterclass – Day 1",
     headline: "Day 1 starts in about 3 hours",
@@ -86,7 +81,7 @@ function emailShell(body: string): string {
         <html>
             <head>
                 <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0"
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
             </head>
 
             <body style="
@@ -104,7 +99,7 @@ function emailShell(body: string): string {
                 overflow:hidden;
             ">
             <div style=" background:#062971; padding:28px; color:#ffffff;">
-            <h1 style="margin:0; font-size; 24px">
+            <h1 style="margin:0; font-size: 24px">
                 The Visibility Masterclass
             </h1>
             <p style="
@@ -268,7 +263,7 @@ export async function sendReminderEmail(
             </p>
 
             <p>
-                <a href="${safeLink}">${safeLink}></a>
+                <a href="${safeLink}">${safeLink}</a>
             </p>
 
             <p>
