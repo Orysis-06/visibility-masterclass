@@ -24,7 +24,7 @@ const SCHEDULE: {
   {
     stage: "day1_3h",
     sendAt: "2026-12-16T17:00:00Z",
-    expiresAt: "2026-12-16T17:15:00Z",
+    expiresAt: "2026-12-16T17:30:00Z",
   },
   {
     stage: "day2_3h",
