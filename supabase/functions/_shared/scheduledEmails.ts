@@ -36,8 +36,8 @@ const REMINDER_COPY: Record<
   }
 > = {
   day1_3h: {
-    subject: "Starting in 3 hours: The Visibility Masterclass – Day 1",
-    headline: "Day 1 starts in about 3 hours",
+    subject: "Starting in 1 hour: The Visibility Masterclass – Day 1",
+    headline: "Day 1 starts in about 1 hour",
     when: "16 December 2026, 19:00–20:00 CAT",
   },
   day1_30m: {
@@ -226,7 +226,7 @@ export async function sendReminderEmail(
 
   const html = emailShell(`
         <p>
-            Hello ${escapeHtml(registration.full_name)},
+            Hi there,
         </p>
 
         <p>
@@ -234,13 +234,11 @@ export async function sendReminderEmail(
         </>
         
         <p>
-            The Visibility Masterclass is almost here.
-            We are looking forward to having you with us.
+            The Visibility Masterclass is almost here. We are looking forward to having you with us.
         </p>
 
         <p>
-            <strong>When:</strong>${copy.when}<br>
-            <strong>Where:</strong> Online via Google Meet
+             The first day of the Visibility Masterclass is on today at 19.00 - 20.00<br>
         </p>
 
         <div style="margin: 26px 0; text-align:center">
@@ -267,7 +265,7 @@ export async function sendReminderEmail(
             </p>
 
             <p>
-                Please join a few minutes early. We look forward to seeing you!
+                Please join a few minutes early. <br/> We look forward to seeing you!
             </p>
         `);
 

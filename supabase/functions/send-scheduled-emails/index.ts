@@ -17,12 +17,12 @@ const SCHEDULE: {
 }[] = [
   {
     stage: "day1_3h",
-    sendAt: "2026-12-16T14:00:00Z",
-    expiresAt: "2026-12-16T16:25:00",
+    sendAt: "2026-12-16T16:15:00Z",
+    expiresAt: "2026-12-16T16:30:00",
   },
   {
     stage: "day1_30m",
-    sendAt: "2026-12-16T16:30:00Z",
+    sendAt: "2026-12-16T16:32:00Z",
     expiresAt: "2026-12-16T16:55:00Z",
   },
   {
