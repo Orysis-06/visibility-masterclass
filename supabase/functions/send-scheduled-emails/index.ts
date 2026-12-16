@@ -23,13 +23,8 @@ const SCHEDULE: {
 }[] = [
   {
     stage: "day1_3h",
-    sendAt: "2026-12-16T16:35:00Z",
-    expiresAt: "2026-12-16T16:50:00Z",
-  },
-  {
-    stage: "day1_30m",
-    sendAt: "2026-12-16T16:50:00Z",
-    expiresAt: "2026-12-16T17:00:00Z",
+    sendAt: "2026-12-16T17:00:00Z",
+    expiresAt: "2026-12-16T17:15:00Z",
   },
   {
     stage: "day2_3h",
@@ -202,7 +197,6 @@ Deno.serve(async (req: Request) => {
             updateError,
           );
 
-          // Do not automatically resend: SMTP may already have accepted it.
           summary[stage].failed++;
           continue;
         }
